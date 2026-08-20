@@ -1,0 +1,37 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.uv/
+# NOTE: uv.lock is intentionally NOT ignored — commit it for reproducible installs.
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Logs / run artifacts
+*.log
+runs/
+
+# Node / frontend build output -- reproducible from package.json /
+# npm run build (and rebuilt fresh inside the Docker image anyway), so
+# these don't belong in version control -- node_modules alone would be
+# hundreds of MB of someone else's code.
+node_modules/
+web/node_modules/
+web/dist/

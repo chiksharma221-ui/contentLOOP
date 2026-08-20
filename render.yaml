@@ -1,0 +1,32 @@
+# Render Blueprint. In the Render dashboard: New -> Blueprint -> point at
+# this repo. Render reads this file and provisions the service below;
+# secrets marked `sync: false` are prompted for once during setup rather
+# than stored in git. See DEPLOYMENT.md for the full walkthrough.
+services:
+  - type: web
+    name: content-pipeline
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      # Required. Get one at https://aistudio.google.com/apikey -- see
+      # note in DEPLOYMENT.md about free-tier rate limits (20
+      # requests/day/model is easy to exhaust with a 3-revision QA loop).
+      - key: GOOGLE_API_KEY
+        sync: false
+      # Optional. Without it, research_node automatically falls back to
+      # duckduckgo-search (no key required) -- see src/tools.py.
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
+      # Restricts CORS once this is genuinely deployed at a fixed URL;
+      # "*" (the code default) is fine for the free/starter single-origin
+      # setup here since the frontend is served from this same service,
+      # but tightening it costs nothing. Set to your Render URL once
+      # you know it, e.g. https://content-pipeline.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: "*"

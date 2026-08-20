@@ -1,0 +1,35 @@
+# --- Orchestration ---
+# NOTE: pins below were corrected in Phase 3 after actually installing and
+# testing against real current releases -- the original Phase 1 pins
+# (langgraph<0.3.0 etc.) were stale/guessed and would have pulled a
+# pre-1.0 langgraph incompatible with the combined stream_mode=["updates",
+# "values"] API graph.py relies on. Ranges below are verified working.
+langgraph>=1.2.0,<2.0.0
+langgraph-checkpoint>=4.0.0,<5.0.0    # in-memory/sqlite checkpointing for cyclic graph state
+
+# --- LLM provider (Gemini) ---
+langchain-core>=1.0.0,<2.0.0
+langchain-google-genai>=4.0.0,<5.0.0
+google-generativeai>=0.8.3            # underlying SDK; pinned so token-usage metadata fields stay stable
+
+# --- Schema / validation ---
+pydantic>=2.9.0,<3.0.0
+
+# --- Config ---
+python-dotenv>=1.0.1,<2.0.0
+
+# --- Research tools ---
+tavily-python>=0.5.0,<0.6.0           # primary: structured, LLM-optimized search results, needs TAVILY_API_KEY
+duckduckgo-search>=6.3.7,<7.0.0       # fallback: no API key required, used if TAVILY_API_KEY is unset
+
+# --- Telemetry / benchmarking support ---
+tiktoken>=0.8.0                       # local token counting fallback for latency/cost estimates outside Gemini's own usage_metadata
+
+# --- CLI ---
+rich>=13.7.0,<15.0.0                  # graph.py's streaming console output + telemetry summary table
+
+# --- Web dashboard backend ---
+# Pinned after actually installing (same lesson as the langgraph pins
+# above -- verify, don't guess from training data).
+fastapi>=0.141.0,<1.0.0
+uvicorn[standard]>=0.46.0,<1.0.0
